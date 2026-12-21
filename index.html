@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0f1117">
+<meta name="theme-color" content="#090b10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Workout Tracker">
 <title>Workout Tracker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link id="pwaIconLink" rel="icon" type="image/svg+xml" href="">
 <link id="pwaAppleIconLink" rel="apple-touch-icon" href="">
 <link id="pwaManifestLink" rel="manifest" href="">
@@ -18,49 +18,51 @@
 <script src="https://apis.google.com/js/api.js" async defer></script>
 <style>
   :root {
-    --bg: #0f1117;
-    --surface: #181b23;
-    --surface-hover: #1e222c;
-    --surface-2: #232834;
-    --border: #2b3140;
-    --text: #e2e8f0;
-    --text-muted: #8a92a6;
-    --primary: #6366f1;
-    --primary-hover: #4f46e5;
-    --primary-soft: rgba(99, 102, 241, 0.14);
-    --accent: #22d3ee;
-    --accent-soft: rgba(34, 211, 238, 0.12);
+    --bg: #090b10;
+    --surface: #12161f;
+    --surface-hover: #181d29;
+    --surface-2: #1c2230;
+    --border: #262e40;
+    --text: #eef2f6;
+    --text-muted: #8b95a7;
+    --primary: #a3e635;
+    --primary-hover: #84cc16;
+    --primary-ink: #090b10;
+    --primary-soft: rgba(163, 230, 53, 0.14);
+    --accent: #38bdf8;
+    --accent-soft: rgba(56, 189, 248, 0.13);
     --high: #f87171;
-    --high-bg: rgba(248, 113, 113, 0.13);
+    --high-bg: rgba(248, 113, 113, 0.14);
     --med: #fbbf24;
-    --med-bg: rgba(251, 191, 36, 0.13);
-    --ok: #34d399;
-    --ok-bg: rgba(52, 211, 153, 0.13);
-    --shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
-    --radius: 12px;
-    --radius-sm: 8px;
+    --med-bg: rgba(251, 191, 36, 0.14);
+    --ok: #22c55e;
+    --ok-bg: rgba(34, 197, 94, 0.16);
+    --shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+    --radius: 14px;
+    --radius-sm: 10px;
   }
 
   [data-theme="light"] {
-    --bg: #f4f6fb;
+    --bg: #f1f5f9;
     --surface: #ffffff;
-    --surface-hover: #f8faff;
-    --surface-2: #eef1f8;
-    --border: #dce1ec;
-    --text: #1e293b;
-    --text-muted: #646c80;
-    --primary: #4f46e5;
-    --primary-hover: #4338ca;
-    --primary-soft: rgba(79, 70, 229, 0.1);
-    --accent: #0891b2;
-    --accent-soft: rgba(8, 145, 178, 0.1);
+    --surface-hover: #f8fafc;
+    --surface-2: #e9eff6;
+    --border: #cbd5e1;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --primary: #65a30d;
+    --primary-hover: #4d7c0f;
+    --primary-ink: #ffffff;
+    --primary-soft: rgba(101, 163, 13, 0.12);
+    --accent: #0284c7;
+    --accent-soft: rgba(2, 132, 199, 0.1);
     --high: #dc2626;
     --high-bg: rgba(220, 38, 38, 0.1);
     --med: #d97706;
     --med-bg: rgba(217, 119, 6, 0.1);
-    --ok: #059669;
-    --ok-bg: rgba(5, 150, 105, 0.1);
-    --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    --ok: #16a34a;
+    --ok-bg: rgba(22, 163, 74, 0.12);
+    --shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -73,6 +75,12 @@
     transition: background 0.2s, color 0.2s;
   }
 
+  .display-font {
+    font-family: 'Barlow Condensed', 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
   /* PIN Lock Screen */
   #pinScreen {
     position: fixed; inset: 0; background: var(--bg);
@@ -81,60 +89,67 @@
   }
   .pin-card {
     background: var(--surface); border: 1px solid var(--border);
-    border-radius: 18px; padding: 32px 28px; width: 100%; max-width: 340px;
+    border-top: 3px solid var(--primary);
+    border-radius: 20px; padding: 34px 28px; width: 100%; max-width: 348px;
     text-align: center; box-shadow: var(--shadow);
   }
   .pin-title-row { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 6px; }
-  .pin-title { font-size: 1.25rem; font-weight: 700; }
+  .pin-title { font-family: 'Barlow Condensed', sans-serif; font-size: 1.8rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
   .version-pill {
-    font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+    font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 999px;
     background: var(--primary-soft); color: var(--primary);
-    border: 1px solid rgba(99, 102, 241, 0.35);
+    border: 1px solid rgba(163, 230, 53, 0.45);
+    letter-spacing: 0.04em;
   }
-  .pin-sub { font-size: 0.875rem; color: var(--text-muted); margin-bottom: 22px; }
+  .pin-sub { font-size: 0.875rem; color: var(--text-muted); margin-bottom: 24px; }
   .pin-dots { display: flex; justify-content: center; gap: 14px; margin-bottom: 24px; }
   .pin-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--border); transition: all 0.15s; }
-  .pin-dot.filled { background: var(--primary); border-color: var(--primary); transform: scale(1.1); }
+  .pin-dot.filled { background: var(--primary); border-color: var(--primary); transform: scale(1.12); }
   .pin-dot.error { background: var(--high); border-color: var(--high); }
   .pin-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .pin-btn {
     background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
-    font-size: 1.2rem; font-weight: 600; padding: 14px 0; border-radius: 12px;
-    cursor: pointer; font-family: inherit; transition: background 0.15s, transform 0.08s;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.55rem; font-weight: 700; padding: 14px 0; border-radius: 12px;
+    cursor: pointer; transition: background 0.15s, transform 0.08s;
   }
-  .pin-btn:hover { background: var(--surface-hover); }
-  .pin-btn:active { transform: scale(0.96); }
-  .pin-btn.muted { font-size: 0.9rem; color: var(--text-muted); }
+  .pin-btn:hover { background: var(--surface-hover); border-color: var(--primary); }
+  .pin-btn:active { transform: scale(0.95); }
+  .pin-btn.muted { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.88rem; font-weight: 600; color: var(--text-muted); }
 
   /* Layout */
   #app { max-width: 960px; margin: 0 auto; padding: 18px 14px 96px; display: none; }
   header { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
   .header-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-  .brand { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .brand-icon {
-    width: 34px; height: 34px; border-radius: 9px; background: var(--primary); color: #fff;
-    display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: 800;
+    width: 36px; height: 36px; border-radius: 10px; background: var(--primary); color: var(--primary-ink);
+    display: flex; align-items: center; justify-content: center; font-size: 1.15rem; font-weight: 800;
+    box-shadow: 0 0 18px rgba(163, 230, 53, 0.28);
   }
-  .brand h1 { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.02em; }
+  .brand h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.7rem; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase; line-height: 1;
+  }
   .header-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
   .btn {
     background: var(--surface); border: 1px solid var(--border); color: var(--text);
-    padding: 6px 11px; border-radius: var(--radius-sm); font-size: 0.84rem; font-weight: 500;
+    padding: 7px 12px; border-radius: var(--radius-sm); font-size: 0.82rem; font-weight: 600;
     font-family: inherit; cursor: pointer; display: inline-flex; align-items: center;
     justify-content: center; gap: 6px; transition: all 0.15s;
   }
   .btn:hover { background: var(--surface-hover); border-color: var(--text-muted); }
-  .btn-sm { padding: 4px 8px; font-size: 0.78rem; }
-  .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
+  .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+  .btn-primary {
+    background: var(--primary); border-color: var(--primary); color: var(--primary-ink); font-weight: 700;
+  }
   .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
-  .btn-ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 600; }
-  .btn-ok:hover { background: var(--ok); color: #fff; }
   .btn-danger { color: var(--high); border-color: rgba(248,113,113,0.35); }
   .btn-danger:hover { background: var(--high-bg); border-color: var(--high); }
 
   .sync-badge {
-    font-size: 0.78rem; padding: 6px 10px; border-radius: var(--radius-sm);
+    font-size: 0.76rem; font-weight: 600; padding: 6px 10px; border-radius: var(--radius-sm);
     border: 1px solid var(--border); background: var(--surface); color: var(--text-muted);
     font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
   }
@@ -146,11 +161,12 @@
   /* Weekly Goal Bar */
   .goal-card {
     background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 12px 14px; display: flex; flex-direction: column; gap: 8px;
+    padding: 12px 15px; display: flex; flex-direction: column; gap: 8px;
   }
-  .goal-top { display: flex; align-items: center; justify-content: space-between; font-size: 0.84rem; gap: 8px; flex-wrap: wrap; }
-  .goal-bar-bg { width: 100%; height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
-  .goal-bar-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--ok)); border-radius: 999px; transition: width 0.3s ease; }
+  .goal-top { display: flex; align-items: center; justify-content: space-between; font-size: 0.82rem; gap: 8px; flex-wrap: wrap; }
+  .goal-label-strong { font-family: 'Barlow Condensed', sans-serif; font-size: 1.05rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--primary); }
+  .goal-bar-bg { width: 100%; height: 9px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+  .goal-bar-fill { height: 100%; background: linear-gradient(90deg, var(--ok), var(--primary)); border-radius: 999px; transition: width 0.3s ease; }
 
   /* Navigation Tabs */
   .tab-bar {
@@ -159,73 +175,136 @@
   }
   .nav-tab {
     flex: 1 0 auto; background: transparent; border: none; color: var(--text-muted);
-    padding: 8px 12px; border-radius: 6px; font-size: 0.84rem; font-weight: 600;
-    font-family: inherit; cursor: pointer; transition: all 0.15s; white-space: nowrap;
+    padding: 9px 13px; border-radius: 7px; font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.02rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.15s; white-space: nowrap;
   }
-  .nav-tab.active { background: var(--primary); color: #fff; }
+  .nav-tab.active { background: var(--primary); color: var(--primary-ink); }
 
   /* Cards & Exercises */
   .card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 14px; margin-bottom: 14px; box-shadow: var(--shadow);
+    background: var(--surface); border: 1px solid var(--border);
+    border-top: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px; margin-bottom: 14px; box-shadow: var(--shadow);
   }
+  .card.exercise-card { border-top-color: rgba(163, 230, 53, 0.45); }
   .card-header {
     display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
     margin-bottom: 10px; flex-wrap: wrap;
   }
-  .ex-title { font-size: 1rem; font-weight: 700; }
-  .ex-sub { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
-  .badge {
-    font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 999px;
-    background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(34,211,238,0.28);
+  .ex-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.38rem; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; line-height: 1.1;
   }
+  .ex-sub { font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  /* Color-coded Muscle Group Badges */
+  .muscle-badge {
+    font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+    text-transform: uppercase; letter-spacing: 0.05em; display: inline-flex; align-items: center;
+  }
+  .mb-chest { background: rgba(244, 63, 94, 0.16); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.35); }
+  .mb-back { background: rgba(56, 189, 248, 0.16); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); }
+  .mb-shoulders { background: rgba(251, 191, 36, 0.16); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.35); }
+  .mb-legs { background: rgba(163, 230, 53, 0.16); color: #a3e635; border: 1px solid rgba(163, 230, 53, 0.35); }
+  .mb-arms { background: rgba(168, 85, 247, 0.16); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.35); }
+  .mb-core { background: rgba(45, 212, 191, 0.16); color: #2dd4bf; border: 1px solid rgba(45, 212, 191, 0.35); }
+  .mb-default { background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.3); }
+
   .nudge-box {
-    font-size: 0.8rem; background: var(--primary-soft); color: var(--text);
-    border-left: 3px solid var(--primary); padding: 7px 10px; border-radius: 6px; margin-bottom: 10px;
+    font-size: 0.8rem; background: var(--surface-2); color: var(--text);
+    border-left: 3px solid var(--accent); padding: 8px 11px; border-radius: 7px; margin-bottom: 11px;
   }
   .nudge-box.ok { background: var(--ok-bg); border-left-color: var(--ok); }
 
-  /* Workout Day Selector & Rest Timer */
-  .workout-toolbar {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 10px; margin-bottom: 14px;
+  /* Session Progress Strip + Prominent Rest Timer */
+  .session-strip {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 12px 14px; margin-bottom: 14px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
   }
-  .day-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .session-meta { flex: 1 1 200px; }
+  .session-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.25rem; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase;
+  }
+  .session-sets-info { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 5px; }
+  .day-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
   .day-pill {
     background: var(--surface); border: 1px solid var(--border); color: var(--text-muted);
-    padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
-    cursor: pointer; font-family: inherit;
+    padding: 7px 14px; border-radius: 999px; font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.98rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.15s;
   }
   .day-pill.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
 
   .rest-timer {
     display: inline-flex; align-items: center; gap: 8px;
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius-sm); padding: 5px 10px; font-size: 0.84rem; font-weight: 600;
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 6px 10px; transition: all 0.2s;
   }
-  .rest-display { font-variant-numeric: tabular-nums; min-width: 44px; text-align: center; color: var(--accent); }
+  .rest-timer.running {
+    border-color: var(--primary);
+    box-shadow: 0 0 14px rgba(163, 230, 53, 0.2);
+  }
+  .rest-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+  .rest-display {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.45rem; font-weight: 800; font-variant-numeric: tabular-nums;
+    min-width: 52px; text-align: center; color: var(--primary); line-height: 1;
+  }
 
-  /* Set Rows */
-  .set-table { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
+  /* Set Rows (Gym-Friendly Tap Targets) */
+  .set-table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
   .set-table th {
-    text-align: left; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em;
+    text-align: left; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
     color: var(--text-muted); padding: 4px 6px;
   }
-  .set-table td { padding: 5px 4px; vertical-align: middle; }
+  .set-table td { padding: 6px 4px; vertical-align: middle; }
+  .set-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.05rem; font-weight: 700; color: var(--text-muted); width: 38px;
+  }
   .set-input {
-    width: 100%; min-width: 58px; max-width: 92px;
+    width: 100%; min-width: 62px; max-width: 98px;
     background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
-    padding: 7px 8px; border-radius: 6px; font-size: 0.88rem; font-family: inherit;
-    outline: none; text-align: center;
+    padding: 9px 8px; border-radius: 8px; font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.18rem; font-weight: 700; outline: none; text-align: center;
   }
   .set-input:focus { border-color: var(--primary); }
+  select.set-input { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.85rem; font-weight: 600; max-width: 78px; }
+
   .set-done-btn {
-    width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--border);
-    background: var(--surface-2); color: transparent; cursor: pointer; font-weight: 700;
+    width: 38px; height: 38px; border-radius: 10px; border: 2px solid var(--border);
+    background: var(--surface-2); color: transparent; cursor: pointer; font-weight: 800; font-size: 1.05rem;
     display: inline-flex; align-items: center; justify-content: center; transition: all 0.15s;
   }
-  .set-done-btn.checked { background: var(--ok); border-color: var(--ok); color: #fff; }
-  .set-row.done { opacity: 0.72; }
+  .set-done-btn:hover { border-color: var(--ok); }
+  .set-done-btn.checked { background: var(--ok); border-color: var(--ok); color: #090b10; }
+  .set-row.done { opacity: 0.68; }
+
+  /* Muscle Group Browser & Rec Chips */
+  .rec-filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .rec-pill {
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--text-muted);
+    padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+    cursor: pointer; font-family: inherit; transition: all 0.15s;
+  }
+  .rec-pill:hover { border-color: var(--primary); color: var(--text); }
+  .rec-pill.active { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+  .rec-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    padding: 10px 0; border-top: 1px solid var(--border);
+  }
+  .rec-item:first-child { border-top: none; padding-top: 0; }
+  .rec-chip-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .rec-chip {
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+    padding: 5px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 600;
+    cursor: pointer; font-family: inherit; transition: all 0.15s;
+  }
+  .rec-chip:hover { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
 
   .form-control {
     width: 100%; background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
@@ -233,12 +312,12 @@
   }
   .form-control:focus { border-color: var(--primary); }
   .form-group { margin-bottom: 12px; }
-  .form-group label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
+  .form-group label { display: block; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); margin-bottom: 5px; }
 
   /* Tips & Export */
-  .tip-card { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 10px; }
-  .tip-card h3 { font-size: 0.94rem; margin-bottom: 4px; }
-  .tip-card p { font-size: 0.84rem; color: var(--text-muted); }
+  .tip-card { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--primary); border-radius: var(--radius-sm); padding: 13px 15px; margin-bottom: 10px; }
+  .tip-card h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.15rem; letter-spacing: 0.03em; text-transform: uppercase; margin-bottom: 4px; color: var(--primary); }
+  .tip-card p { font-size: 0.85rem; color: var(--text-muted); }
 
   .export-pre {
     background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm);
@@ -246,29 +325,28 @@
     white-space: pre-wrap; max-height: 360px; overflow-y: auto; color: var(--text);
   }
 
-  /* Chart */
   .chart-wrap { width: 100%; overflow-x: auto; padding: 8px 0; }
   .history-item { border-top: 1px solid var(--border); padding: 10px 0; }
   .history-item:first-child { border-top: none; padding-top: 0; }
 
   /* Modal */
   .modal-backdrop {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.62); display: none;
+    position: fixed; inset: 0; background: rgba(0,0,0,0.68); display: none;
     align-items: center; justify-content: center; z-index: 900; padding: 16px;
   }
   .modal-backdrop.open { display: flex; }
   .modal {
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 20px; width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow);
+    background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--primary);
+    border-radius: var(--radius); padding: 20px; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow);
   }
-  .modal h2 { font-size: 1.08rem; font-weight: 700; margin-bottom: 12px; }
+  .modal h2 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.45rem; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase; margin-bottom: 12px; }
   .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
 
   .toast {
     position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(90px);
-    background: var(--surface); border: 1px solid var(--ok); color: var(--text);
-    padding: 10px 16px; border-radius: 999px; box-shadow: var(--shadow);
-    z-index: 950; opacity: 0; transition: all 0.25s; font-size: 0.85rem; font-weight: 500;
+    background: var(--surface); border: 1px solid var(--primary); color: var(--text);
+    padding: 10px 18px; border-radius: 999px; box-shadow: var(--shadow);
+    z-index: 950; opacity: 0; transition: all 0.25s; font-size: 0.85rem; font-weight: 600;
   }
   .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
   .empty-state {
@@ -284,7 +362,7 @@
   <div class="pin-card">
     <div class="pin-title-row">
       <div class="pin-title" id="pinHeading">Workout Tracker</div>
-      <span class="version-pill" id="pinVersionPill">v1</span>
+      <span class="version-pill" id="pinVersionPill">v2</span>
     </div>
     <div class="pin-sub" id="pinSubtext">Enter 4-digit PIN to unlock</div>
     <div class="pin-dots" id="pinDots">
@@ -312,9 +390,9 @@
   <header>
     <div class="header-top">
       <div class="brand">
-        <div class="brand-icon">🏋️</div>
+        <div class="brand-icon">⚡</div>
         <h1>Workout Tracker</h1>
-        <span class="version-pill" id="headerVersionPill">v1</span>
+        <span class="version-pill" id="headerVersionPill">v2</span>
       </div>
       <div class="header-actions">
         <button class="btn btn-sm" id="unitBtn" onclick="toggleUnit()" title="Switch kg / lbs">kg</button>
@@ -328,15 +406,15 @@
     </div>
     <div class="goal-card">
       <div class="goal-top">
-        <span id="weeklyGoalLabel"><strong>Weekly Goal:</strong> 0 / 3 workouts this week</span>
-        <span id="gymBadge" style="color:var(--text-muted); font-size:0.8rem;">iGym Carshalton</span>
+        <span id="weeklyGoalLabel"><span class="goal-label-strong">Weekly Goal:</span> 0 / 3 sessions</span>
+        <span id="gymBadge" style="color:var(--text-muted); font-size:0.78rem; font-weight:600; text-transform:uppercase; letter-spacing:0.04em;">iGym Carshalton</span>
       </div>
       <div class="goal-bar-bg"><div class="goal-bar-fill" id="weeklyGoalFill" style="width:0%"></div></div>
     </div>
   </header>
 
   <nav class="tab-bar">
-    <button class="nav-tab active" data-tab="today" onclick="switchTab('today')">Today's Workout</button>
+    <button class="nav-tab active" data-tab="today" onclick="switchTab('today')">Today</button>
     <button class="nav-tab" data-tab="routines" onclick="switchTab('routines')">Routines</button>
     <button class="nav-tab" data-tab="progress" onclick="switchTab('progress')">Progress</button>
     <button class="nav-tab" data-tab="tips" onclick="switchTab('tips')">Tips</button>
@@ -357,18 +435,33 @@
   </div>
 </div>
 
-<!-- EDIT EXERCISE MODAL -->
+<!-- EDIT / ADD EXERCISE MODAL -->
 <div class="modal-backdrop" id="editExModal">
   <div class="modal">
-    <h2 id="editExModalTitle">Edit Exercise</h2>
+    <h2 id="editExModalTitle">Add Exercise</h2>
     <input type="hidden" id="editExRoutineId">
     <input type="hidden" id="editExId">
+    <div class="form-group">
+      <label for="editExMuscleSelect">Pick Target Muscle Group (shows recommendations)</label>
+      <select id="editExMuscleSelect" class="form-control" onchange="onModalMuscleGroupChange()">
+        <option value="Chest">Chest</option>
+        <option value="Back">Back</option>
+        <option value="Shoulders">Shoulders</option>
+        <option value="Quads">Quads</option>
+        <option value="Hamstrings">Hamstrings</option>
+        <option value="Glutes">Glutes</option>
+        <option value="Biceps">Biceps</option>
+        <option value="Triceps">Triceps</option>
+        <option value="Core">Core</option>
+      </select>
+      <div class="rec-chip-grid" id="modalRecChips"></div>
+    </div>
     <div class="form-group">
       <label for="editExName">Exercise Name</label>
       <input type="text" id="editExName" class="form-control" placeholder="e.g. Flat Dumbbell Press">
     </div>
     <div class="form-group">
-      <label for="editExMuscle">Muscle Group</label>
+      <label for="editExMuscle">Muscle Label</label>
       <input type="text" id="editExMuscle" class="form-control" placeholder="e.g. Chest">
     </div>
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
@@ -377,7 +470,7 @@
         <input type="number" id="editExSets" class="form-control" min="1" max="10" value="3">
       </div>
       <div class="form-group">
-        <label for="editExReps">Target Reps (e.g. 8-12)</label>
+        <label for="editExReps">Target Reps</label>
         <input type="text" id="editExReps" class="form-control" value="8-12">
       </div>
     </div>
@@ -399,7 +492,7 @@
 <!-- SETTINGS MODAL -->
 <div class="modal-backdrop" id="settingsModal">
   <div class="modal">
-    <h2>Settings <span class="version-pill" id="settingsVersionPill" style="margin-left:6px;">v1</span></h2>
+    <h2>Settings <span class="version-pill" id="settingsVersionPill" style="margin-left:6px;">v2</span></h2>
     <div class="form-group">
       <label for="setGymName">Gym Name</label>
       <input type="text" id="setGymName" class="form-control">
@@ -439,7 +532,7 @@
 
 <script>
 // ==================== CONFIG & CONSTANTS ====================
-const APP_VERSION = 'v1';
+const APP_VERSION = 'v2';
 const CLIENT_ID = '259135370683-2kh47mi72o35829gd5e82fqo8hnan56a.apps.googleusercontent.com';
 const API_KEY = 'AIzaSyB9FjDiIuLwRgQm6bus-VbbWybvjWb4RnM';
 const DRIVE_FOLDER_NAME = 'Workout Tracker';
@@ -451,144 +544,111 @@ const PIN_KEY = 'workout_tracker_pin_v1';
 const THEME_KEY = 'workout_tracker_theme_v1';
 const DRAFT_KEY = 'workout_tracker_draft_v1';
 
+// Built-in Muscle Group Exercise Library (Commercial Gym / iGym Carshalton friendly)
+const EXERCISE_LIBRARY = {
+  Chest: [
+    { name: 'Flat Dumbbell Press', sets: 3, reps: '8-12', formCue: 'Tuck elbows ~45°, lower to chest level, press smoothly.', starterTip: 'Start light for 2 warm-up sets; aim for RPE 7–8.', swaps: ['Chest Press Machine', 'Barbell Bench Press'] },
+    { name: 'Incline Dumbbell Press', sets: 3, reps: '8-12', formCue: 'Set bench to ~30° and keep shoulder blades pinned back.', starterTip: 'Usually 10–20% lighter than your flat press.', swaps: ['Incline Chest Press Machine', 'Smith Machine Incline Press'] },
+    { name: 'Cable Chest Fly', sets: 3, reps: '12-15', formCue: 'Soft bend in elbows, sweep hands together and squeeze chest for 1 second.', starterTip: 'Use light-moderate cable weight for clean stretch and squeeze.', swaps: ['Pec Deck Machine', 'Dumbbell Chest Fly'] },
+    { name: 'Chest Press Machine', sets: 3, reps: '10-12', formCue: 'Align handles with mid-chest and control the negative.', starterTip: 'Great for pushing close to failure safely.', swaps: ['Flat Dumbbell Press', 'Push-Ups'] }
+  ],
+  Back: [
+    { name: 'Lat Pulldown (Cable)', sets: 3, reps: '8-12', formCue: 'Pull chest up and drive elbows down toward your hips.', starterTip: 'Start around 40–60% of bodyweight on the stack.', swaps: ['Assisted Pull-Up Machine', 'Close-Grip Lat Pulldown'] },
+    { name: 'Seated Cable Row', sets: 3, reps: '8-12', formCue: 'Stay tall, squeeze shoulder blades together at the stomach.', starterTip: 'Pause 1 second at contraction.', swaps: ['Machine Seated Row', 'Single-Arm Dumbbell Row'] },
+    { name: 'Chest-Supported Row', sets: 3, reps: '10-12', formCue: 'Keep chest glued to the pad to remove momentum.', starterTip: 'Good choice when lower back feels fatigued.', swaps: ['Incline Dumbbell Row', 'T-Bar Row'] },
+    { name: 'Single-Arm Dumbbell Row', sets: 3, reps: '10-12', formCue: 'Pull dumbbell back toward your hip, not straight up.', starterTip: 'Start with a moderate DB you can row with zero torso twist.', swaps: ['Cable Single-Arm Row', 'Seated Cable Row'] }
+  ],
+  Shoulders: [
+    { name: 'Overhead Press (DB / Machine)', sets: 3, reps: '8-12', formCue: 'Brace core, avoid lower-back arch, press to clean lockout.', starterTip: 'Use a seated back support for stability.', swaps: ['Arnold Press', 'Smith Machine Overhead Press'] },
+    { name: 'Lateral Raises (DB / Cable)', sets: 3, reps: '12-15', formCue: 'Lead with elbows slightly forward in the scapular plane.', starterTip: 'Keep light (4–8 kg DBs) and control the lowering.', swaps: ['Cable Lateral Raise', 'Lateral Raise Machine'] },
+    { name: 'Face Pulls (Rope)', sets: 3, reps: '12-15', formCue: 'Pull rope toward forehead while rotating thumbs back.', starterTip: 'Go light and slow for rear delts and shoulder health.', swaps: ['Reverse Pec Deck', 'Bent-Over Rear Delt Fly'] },
+    { name: 'Reverse Pec Deck', sets: 3, reps: '12-15', formCue: 'Sweep arms back wide without shrugging traps.', starterTip: 'Great low-fatigue rear-delt finisher.', swaps: ['Face Pulls (Rope)', 'Band Pull-Apart'] }
+  ],
+  Quads: [
+    { name: 'Leg Press Machine', sets: 3, reps: '8-12', formCue: 'Keep lower back glued to pad; press through mid-foot.', starterTip: 'Start with a comfortable warm-up plate for full depth.', swaps: ['Hack Squat Machine', 'Goblet Squat'] },
+    { name: 'Leg Extension Machine', sets: 3, reps: '10-15', formCue: 'Align knees with pivot point and squeeze 1s at top.', starterTip: 'Controlled tempo beats heavy jerky reps.', swaps: ['Goblet Squat', 'Walking Lunges'] },
+    { name: 'Goblet Squat', sets: 3, reps: '10-12', formCue: 'Hold dumbbell at chest, sit straight down with knees tracking toes.', starterTip: 'Easy way to dial in squat depth before barbell work.', swaps: ['Leg Press Machine', 'Smith Machine Squat'] },
+    { name: 'Walking Lunges', sets: 3, reps: '10-12', formCue: 'Take controlled steps and keep front shin steady.', starterTip: 'Start bodyweight or light DBs each hand.', swaps: ['Bulgarian Split Squat', 'Step-Ups'] }
+  ],
+  Hamstrings: [
+    { name: 'Romanian Deadlift (DB / BB)', sets: 3, reps: '8-12', formCue: 'Soft knee bend, push hips back with a neutral spine.', starterTip: 'Only lower as far as your hips travel back.', swaps: ['45° Back Extension', 'Seated Leg Curl'] },
+    { name: 'Seated / Lying Leg Curl', sets: 3, reps: '10-15', formCue: 'Lock thighs firmly and control the return phase.', starterTip: 'Pick a weight for clean full range of motion.', swaps: ['Lying Hamstring Curl', 'Nordic Curl (Assisted)'] },
+    { name: '45° Back Extension', sets: 3, reps: '12-15', formCue: 'Hinge at the hips and squeeze glutes/hamstrings at top.', starterTip: 'Start bodyweight before holding a plate.', swaps: ['Romanian Deadlift (DB / BB)', 'Glute Bridge'] }
+  ],
+  Glutes: [
+    { name: 'Machine Hip Thrust', sets: 3, reps: '8-12', formCue: 'Chin tucked, drive through heels, squeeze glutes hard at top.', starterTip: 'Pause 1 second at full lockout on every rep.', swaps: ['Barbell Hip Thrust', 'Glute Bridge'] },
+    { name: 'Bulgarian Split Squat', sets: 3, reps: '8-12', formCue: 'Slight forward lean to bias glutes; lower back knee gently.', starterTip: 'Start bodyweight to find balance before adding DBs.', swaps: ['Walking Lunges', 'Step-Ups'] },
+    { name: 'Cable Glute Kickback', sets: 3, reps: '12-15', formCue: 'Keep core braced so your lower back does not arch.', starterTip: 'Use a light ankle cuff weight for control.', swaps: ['Hip Abduction Machine', 'Glute Bridge'] },
+    { name: 'Hip Abduction Machine', sets: 3, reps: '12-15', formCue: 'Push knees out steadily and avoid bouncing at the bottom.', starterTip: 'Great finisher for outer glutes.', swaps: ['Cable Glute Kickback', 'Lateral Band Walk'] }
+  ],
+  Biceps: [
+    { name: 'Incline / Cable Bicep Curl', sets: 3, reps: '10-12', formCue: 'Keep elbows still and squeeze hard at the top.', starterTip: 'Avoid swinging your hips or torso.', swaps: ['EZ-Bar Curl', 'Dumbbell Hammer Curl'] },
+    { name: 'Dumbbell Hammer Curl', sets: 3, reps: '10-12', formCue: 'Neutral palms-in grip; control both up and down.', starterTip: 'Targets biceps and forearms comfortably.', swaps: ['Cable Rope Hammer Curl', 'EZ-Bar Curl'] },
+    { name: 'Preacher Curl Machine', sets: 3, reps: '10-12', formCue: 'Keep upper arms glued to pad and lower under control.', starterTip: 'Don’t snap straight at the bottom.', swaps: ['Incline Dumbbell Curl', 'Cable Bicep Curl'] }
+  ],
+  Triceps: [
+    { name: 'Tricep Rope Pushdown', sets: 3, reps: '10-15', formCue: 'Pin elbows to sides and pull rope apart at lockout.', starterTip: 'Pick a weight for crisp full extensions.', swaps: ['Straight-Bar Pushdown', 'Overhead Cable Extension'] },
+    { name: 'Overhead Cable Tricep Extension', sets: 3, reps: '10-15', formCue: 'Keep elbows pointing forward/up and stretch fully behind head.', starterTip: 'Great stretch-focused tricep builder.', swaps: ['Dumbbell Skullcrushers', 'Tricep Rope Pushdown'] },
+    { name: 'Tricep Dip Machine', sets: 3, reps: '8-12', formCue: 'Keep torso upright to bias triceps over chest.', starterTip: 'Start light until elbows feel warmed up.', swaps: ['Close-Grip Push-Up', 'Tricep Rope Pushdown'] }
+  ],
+  Core: [
+    { name: 'Cable Crunch', sets: 3, reps: '12-15', formCue: 'Round spine to bring ribs toward hips instead of hinging.', starterTip: 'Exhale hard at the bottom of each crunch.', swaps: ['Ab Crunch Machine', 'Hanging Knee Raise'] },
+    { name: 'Hanging Knee Raise', sets: 3, reps: '10-15', formCue: 'Tilt pelvis up at the top rather than just swinging legs.', starterTip: 'Use captain’s chair pad if grip tires early.', swaps: ['Cable Crunch', 'Dead Bug'] },
+    { name: 'Plank', sets: 3, reps: '45s', formCue: 'Squeeze glutes and abs; keep straight line from head to heels.', starterTip: 'Build up from 30s to 60s clean holds.', swaps: ['Dead Bug', 'Pallof Press (Cable)'] },
+    { name: 'Pallof Press (Cable)', sets: 3, reps: '10-12', formCue: 'Press cable straight out and resist torso rotation.', starterTip: 'Great anti-rotation core stability move.', swaps: ['Plank', 'Side Plank'] }
+  ]
+};
+
+const MUSCLE_GROUPS = Object.keys(EXERCISE_LIBRARY);
+
+function getMuscleBadgeClass(label) {
+  const s = String(label || '').toLowerCase();
+  if (s.includes('chest')) return 'mb-chest';
+  if (s.includes('back') || s.includes('lat') || s.includes('delt')) return 'mb-back';
+  if (s.includes('shoulder')) return 'mb-shoulders';
+  if (s.includes('quad') || s.includes('ham') || s.includes('glute') || s.includes('leg')) return 'mb-legs';
+  if (s.includes('bicep') || s.includes('tricep') || s.includes('arm')) return 'mb-arms';
+  if (s.includes('core') || s.includes('ab')) return 'mb-core';
+  return 'mb-default';
+}
+
 function getDefaultRoutines() {
   return [
     {
-      id: 'r_push',
-      name: 'Day 1: Push',
-      focus: 'Chest, Shoulders & Triceps',
+      id: 'r_push', name: 'Day 1: Push', focus: 'Chest, Shoulders & Triceps',
       exercises: [
-        {
-          id: 'ex_flat_db', name: 'Flat Dumbbell Press', muscleGroup: 'Chest',
-          targetSets: 3, targetReps: '8-12',
-          formCue: 'Tuck elbows slightly (~45°), lower dumbbells to chest level, press smoothly without slamming weights together.',
-          starterTip: 'Start light (e.g. 8–12 kg each hand) for 2 warm-up sets. Pick a weight where rep 10 feels hard with 2 reps left in the tank (RPE 8).',
-          swapOptions: ['Chest Press Machine', 'Flat Barbell Bench Press', 'Push-Ups (Weighted)']
-        },
-        {
-          id: 'ex_inc_press', name: 'Incline Machine / DB Press', muscleGroup: 'Upper Chest',
-          targetSets: 3, targetReps: '8-12',
-          formCue: 'Set bench to ~30°. Keep shoulder blades pinned back and down against the pad.',
-          starterTip: 'Usually 10–20% lighter than your flat press.',
-          swapOptions: ['Incline Dumbbell Press', 'Cable High-to-Low Fly', 'Smith Machine Incline Press']
-        },
-        {
-          id: 'ex_ohp', name: 'Overhead Press (DB / Machine)', muscleGroup: 'Shoulders',
-          targetSets: 3, targetReps: '8-12',
-          formCue: 'Brace your core, avoid arching your lower back, and press slightly in front of your face to lockout.',
-          starterTip: 'Use a seated back support so you can focus on shoulder drive.',
-          swapOptions: ['Seated Dumbbell Shoulder Press', 'Smith Machine Overhead Press', 'Arnold Press']
-        },
-        {
-          id: 'ex_lat_raise', name: 'Lateral Raises (DB / Cable)', muscleGroup: 'Side Delts',
-          targetSets: 3, targetReps: '12-15',
-          formCue: 'Lead with elbows slightly forward in the scapular plane. Control the lowering phase.',
-          starterTip: 'Keep these light (4–8 kg DBs). Form beats ego weight on side delts.',
-          swapOptions: ['Cable Lateral Raise', 'Lateral Raise Machine', 'Dumbbell Upright Row']
-        },
-        {
-          id: 'ex_tri_push', name: 'Tricep Rope Pushdown', muscleGroup: 'Triceps',
-          targetSets: 3, targetReps: '10-15',
-          formCue: 'Pin elbows to your sides and pull the rope apart slightly at the bottom.',
-          starterTip: 'Choose a cable stack weight that lets you lock out cleanly every rep.',
-          swapOptions: ['Overhead Cable Tricep Extension', 'Dumbbell Skullcrushers', 'Tricep Dip Machine']
-        }
+        { id: 'ex_flat_db', name: 'Flat Dumbbell Press', muscleGroup: 'Chest', targetSets: 3, targetReps: '8-12', formCue: 'Tuck elbows slightly (~45°), lower dumbbells to chest level, press smoothly without slamming weights together.', starterTip: 'Start light (e.g. 8–12 kg each hand) for 2 warm-up sets. Pick a weight where rep 10 feels hard with 2 reps left (RPE 8).', swapOptions: ['Chest Press Machine', 'Flat Barbell Bench Press', 'Push-Ups (Weighted)'] },
+        { id: 'ex_inc_press', name: 'Incline Machine / DB Press', muscleGroup: 'Upper Chest', targetSets: 3, targetReps: '8-12', formCue: 'Set bench to ~30°. Keep shoulder blades pinned back and down against the pad.', starterTip: 'Usually 10–20% lighter than your flat press.', swapOptions: ['Incline Dumbbell Press', 'Cable Chest Fly', 'Smith Machine Incline Press'] },
+        { id: 'ex_ohp', name: 'Overhead Press (DB / Machine)', muscleGroup: 'Shoulders', targetSets: 3, targetReps: '8-12', formCue: 'Brace your core, avoid arching your lower back, and press slightly in front of your face to lockout.', starterTip: 'Use a seated back support so you can focus on shoulder drive.', swapOptions: ['Seated Dumbbell Shoulder Press', 'Smith Machine Overhead Press', 'Arnold Press'] },
+        { id: 'ex_lat_raise', name: 'Lateral Raises (DB / Cable)', muscleGroup: 'Shoulders', targetSets: 3, targetReps: '12-15', formCue: 'Lead with elbows slightly forward in the scapular plane. Control the lowering phase.', starterTip: 'Keep these light (4–8 kg DBs). Form beats ego weight on side delts.', swapOptions: ['Cable Lateral Raise', 'Lateral Raise Machine', 'Dumbbell Upright Row'] },
+        { id: 'ex_tri_push', name: 'Tricep Rope Pushdown', muscleGroup: 'Triceps', targetSets: 3, targetReps: '10-15', formCue: 'Pin elbows to your sides and pull the rope apart slightly at the bottom.', starterTip: 'Choose a cable stack weight that lets you lock out cleanly every rep.', swapOptions: ['Overhead Cable Tricep Extension', 'Dumbbell Skullcrushers', 'Tricep Dip Machine'] }
       ]
     },
     {
-      id: 'r_pull',
-      name: 'Day 2: Pull',
-      focus: 'Back, Rear Delts & Biceps',
+      id: 'r_pull', name: 'Day 2: Pull', focus: 'Back, Rear Delts & Biceps',
       exercises: [
-        {
-          id: 'ex_lat_pd', name: 'Lat Pulldown (Cable)', muscleGroup: 'Lats / Back',
-          targetSets: 3, targetReps: '8-12',
-          formCue: 'Pull chest up slightly and drive elbows down toward your hips. Avoid swinging backwards.',
-          starterTip: 'Start around 40–60% of your bodyweight on the stack and adjust after set 1.',
-          swapOptions: ['Assisted Pull-Up Machine', 'Close-Grip Lat Pulldown', 'Single-Arm Cable Pulldown']
-        },
-        {
-          id: 'ex_seated_row', name: 'Seated Cable Row', muscleGroup: 'Mid Back',
-          targetSets: 3, targetReps: '8-12',
-          formCue: 'Keep torso tall, squeeze shoulder blades together at the stomach, let shoulders stretch forward cleanly.',
-          starterTip: 'Pause for 1 second at the chest on each rep to feel your back work.',
-          swapOptions: ['Machine Seated Row', 'Single-Arm Dumbbell Row', 'T-Bar Row']
-        },
-        {
-          id: 'ex_cs_row', name: 'Chest-Supported Row', muscleGroup: 'Upper Back',
-          targetSets: 3, targetReps: '10-12',
-          formCue: 'Let the pad remove momentum so your upper back and lats do all the work.',
-          starterTip: 'Great when your lower back is tired from other days.',
-          swapOptions: ['Incline Dumbbell Row', 'Cable Wide-Grip Row', 'Bent-Over Dumbbell Row']
-        },
-        {
-          id: 'ex_face_pull', name: 'Face Pulls (Rope)', muscleGroup: 'Rear Delts',
-          targetSets: 3, targetReps: '12-15',
-          formCue: 'Set cable at eye level. Pull rope toward your forehead while rotating thumbs back.',
-          starterTip: 'Go light and slow — great for posture and shoulder health.',
-          swapOptions: ['Reverse Pec Deck', 'Bent-Over Rear Delt Fly', 'Band Pull-Apart']
-        },
-        {
-          id: 'ex_bicep_curl', name: 'Incline / Cable Bicep Curl', muscleGroup: 'Biceps',
-          targetSets: 3, targetReps: '10-12',
-          formCue: 'Keep elbows still and squeeze hard at the top. Lower over 2 seconds.',
-          starterTip: 'Avoid swinging your hips or torso to cheat reps.',
-          swapOptions: ['Dumbbell Hammer Curl', 'EZ-Bar Curl', 'Preacher Curl Machine']
-        }
+        { id: 'ex_lat_pd', name: 'Lat Pulldown (Cable)', muscleGroup: 'Back', targetSets: 3, targetReps: '8-12', formCue: 'Pull chest up slightly and drive elbows down toward your hips. Avoid swinging backwards.', starterTip: 'Start around 40–60% of your bodyweight on the stack and adjust after set 1.', swapOptions: ['Assisted Pull-Up Machine', 'Close-Grip Lat Pulldown', 'Single-Arm Cable Pulldown'] },
+        { id: 'ex_seated_row', name: 'Seated Cable Row', muscleGroup: 'Back', targetSets: 3, targetReps: '8-12', formCue: 'Keep torso tall, squeeze shoulder blades together at the stomach, let shoulders stretch forward cleanly.', starterTip: 'Pause for 1 second at the chest on each rep to feel your back work.', swapOptions: ['Machine Seated Row', 'Single-Arm Dumbbell Row', 'T-Bar Row'] },
+        { id: 'ex_cs_row', name: 'Chest-Supported Row', muscleGroup: 'Back', targetSets: 3, targetReps: '10-12', formCue: 'Let the pad remove momentum so your upper back and lats do all the work.', starterTip: 'Great when your lower back is tired from other days.', swapOptions: ['Incline Dumbbell Row', 'Cable Wide-Grip Row', 'Bent-Over Dumbbell Row'] },
+        { id: 'ex_face_pull', name: 'Face Pulls (Rope)', muscleGroup: 'Shoulders', targetSets: 3, targetReps: '12-15', formCue: 'Set cable at eye level. Pull rope toward your forehead while rotating thumbs back.', starterTip: 'Go light and slow — great for posture and shoulder health.', swapOptions: ['Reverse Pec Deck', 'Bent-Over Rear Delt Fly', 'Band Pull-Apart'] },
+        { id: 'ex_bicep_curl', name: 'Incline / Cable Bicep Curl', muscleGroup: 'Biceps', targetSets: 3, targetReps: '10-12', formCue: 'Keep elbows still and squeeze hard at the top. Lower over 2 seconds.', starterTip: 'Avoid swinging your hips or torso to cheat reps.', swapOptions: ['Dumbbell Hammer Curl', 'EZ-Bar Curl', 'Preacher Curl Machine'] }
       ]
     },
     {
-      id: 'r_legs',
-      name: 'Day 3: Legs & Core',
-      focus: 'Quads, Hamstrings, Glutes & Abs',
+      id: 'r_legs', name: 'Day 3: Legs & Core', focus: 'Quads, Hamstrings, Glutes & Abs',
       exercises: [
-        {
-          id: 'ex_leg_press', name: 'Leg Press Machine', muscleGroup: 'Quads / Glutes',
-          targetSets: 3, targetReps: '8-12',
-          formCue: 'Keep lower back glued to the pad and push through mid-foot/heels. Do not lock knees aggressively.',
-          starterTip: 'Start with a comfortable warm-up plate and build up slowly while keeping full depth.',
-          swapOptions: ['Hack Squat Machine', 'Goblet Squat', 'Barbell Back Squat']
-        },
-        {
-          id: 'ex_rdl', name: 'Romanian Deadlift (DB / BB)', muscleGroup: 'Hamstrings / Glutes',
-          targetSets: 3, targetReps: '8-12',
-          formCue: 'Soft bend in knees, push hips back while keeping spine neutral and weights close to your legs.',
-          starterTip: 'Only lower as far as your hips travel back (usually mid-shin).',
-          swapOptions: ['Machine Hip Thrust', '45° Back Extension', 'Dumbbell Sumo Squat']
-        },
-        {
-          id: 'ex_leg_ext', name: 'Leg Extension Machine', muscleGroup: 'Quads',
-          targetSets: 3, targetReps: '10-15',
-          formCue: 'Align knee joint with the machine pivot. Squeeze quads for 1 second at the top.',
-          starterTip: 'Controlled tempo beats heavy jerky reps here.',
-          swapOptions: ['Walking Lunges', 'Bulgarian Split Squat', 'Step-Ups']
-        },
-        {
-          id: 'ex_leg_curl', name: 'Seated / Lying Leg Curl', muscleGroup: 'Hamstrings',
-          targetSets: 3, targetReps: '10-15',
-          formCue: 'Lock thighs down under the pad and curl all the way through the range.',
-          starterTip: 'Use a weight you can control cleanly on the way back up.',
-          swapOptions: ['Lying Hamstring Curl', 'Nordic Curl (Assisted)', 'Glute Bridge']
-        },
-        {
-          id: 'ex_cable_crunch', name: 'Cable Crunch / Plank', muscleGroup: 'Core',
-          targetSets: 3, targetReps: '12-15',
-          formCue: 'Round your spine to bring ribs toward hips instead of hinging at the hips.',
-          starterTip: 'For planks, hold 30–60 seconds with glutes and abs squeezed tight.',
-          swapOptions: ['Hanging Knee Raise', 'Ab Crunch Machine', 'Dead Bug']
-        }
+        { id: 'ex_leg_press', name: 'Leg Press Machine', muscleGroup: 'Quads', targetSets: 3, targetReps: '8-12', formCue: 'Keep lower back glued to the pad and push through mid-foot/heels. Do not lock knees aggressively.', starterTip: 'Start with a comfortable warm-up plate and build up slowly while keeping full depth.', swapOptions: ['Hack Squat Machine', 'Goblet Squat', 'Barbell Back Squat'] },
+        { id: 'ex_rdl', name: 'Romanian Deadlift (DB / BB)', muscleGroup: 'Hamstrings', targetSets: 3, targetReps: '8-12', formCue: 'Soft bend in knees, push hips back while keeping spine neutral and weights close to your legs.', starterTip: 'Only lower as far as your hips travel back (usually mid-shin).', swapOptions: ['Machine Hip Thrust', '45° Back Extension', 'Dumbbell Sumo Squat'] },
+        { id: 'ex_leg_ext', name: 'Leg Extension Machine', muscleGroup: 'Quads', targetSets: 3, targetReps: '10-15', formCue: 'Align knee joint with the machine pivot. Squeeze quads for 1 second at the top.', starterTip: 'Controlled tempo beats heavy jerky reps here.', swapOptions: ['Walking Lunges', 'Bulgarian Split Squat', 'Step-Ups'] },
+        { id: 'ex_leg_curl', name: 'Seated / Lying Leg Curl', muscleGroup: 'Hamstrings', targetSets: 3, targetReps: '10-15', formCue: 'Lock thighs down under the pad and curl all the way through the range.', starterTip: 'Use a weight you can control cleanly on the way back up.', swapOptions: ['Lying Hamstring Curl', 'Nordic Curl (Assisted)', 'Glute Bridge'] },
+        { id: 'ex_cable_crunch', name: 'Cable Crunch / Plank', muscleGroup: 'Core', targetSets: 3, targetReps: '12-15', formCue: 'Round your spine to bring ribs toward hips instead of hinging at the hips.', starterTip: 'For planks, hold 30–60 seconds with glutes and abs squeezed tight.', swapOptions: ['Hanging Knee Raise', 'Ab Crunch Machine', 'Dead Bug'] }
       ]
     }
   ];
 }
 
 let D = {
-  settings: {
-    unit: 'kg',
-    weeklyTarget: 3,
-    restSeconds: 90,
-    gymName: 'iGym Carshalton'
-  },
+  settings: { unit: 'kg', weeklyTarget: 3, restSeconds: 90, gymName: 'iGym Carshalton' },
   routines: getDefaultRoutines(),
   history: [],
   updatedAt: 0
@@ -596,19 +656,14 @@ let D = {
 
 let currentTab = 'today';
 let activeRoutineId = 'r_push';
-let draftSession = {}; // { routineId: { notes: '', entries: { exerciseId: [{ weight, reps, rpe, done }] } } }
+let selectedRecGroup = 'Chest';
+let draftSession = {};
 let selectedProgressEx = '';
-
-// Rest timer state
 let restRemaining = 0;
 let restInterval = null;
-
-// PIN state
 let pinBuffer = '';
 let isSettingNewPin = false;
 let confirmPinBuffer = '';
-
-// Google Drive state
 let tokenClient = null;
 let gapiInited = false;
 let gisInited = false;
@@ -639,16 +694,16 @@ function applyAppVersion() {
 
 function initPwa() {
   try {
-    const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#6366f1"/><path d="M128 212v88M172 172v168M340 172v168M384 212v88M172 256h168" fill="none" stroke="#ffffff" stroke-width="34" stroke-linecap="round"/></svg>`;
+    const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#090b10"/><rect x="20" y="20" width="472" height="472" rx="96" fill="none" stroke="#a3e635" stroke-width="18"/><path d="M128 212v88M172 172v168M340 172v168M384 212v88M172 256h168" fill="none" stroke="#a3e635" stroke-width="34" stroke-linecap="round"/></svg>`;
     const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
     document.getElementById('pwaIconLink').setAttribute('href', iconUrl);
     document.getElementById('pwaAppleIconLink').setAttribute('href', iconUrl);
     const startUrl = (window.location && window.location.href) ? window.location.href.split('#')[0] : './';
     const manifest = {
       name: 'Workout Tracker', short_name: 'Workout',
-      description: 'Gym routine & progressive overload tracker',
+      description: 'Gym routine, recommendations & progressive overload tracker',
       start_url: startUrl, display: 'standalone',
-      background_color: '#0f1117', theme_color: '#0f1117',
+      background_color: '#090b10', theme_color: '#090b10',
       icons: [
         { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
         { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
@@ -824,7 +879,7 @@ function getLastPerformance(exerciseName) {
 function getOverloadNudge(ex, lastEntry) {
   const unit = D.settings.unit;
   if (!lastEntry) {
-    return { text: `First time logging: ${ex.starterTip || 'Start light for 2 warm-up sets, then pick a weight where you have ~2–3 reps left (RPE 7–8).'}`, ok: false };
+    return { text: `First time: ${ex.starterTip || 'Start light for 2 warm-up sets, then pick a weight with ~2–3 reps left (RPE 7–8).'}`, ok: false };
   }
   const summary = lastEntry.sets.map(s => `${s.weight}${unit}×${s.reps}`).join(', ');
   const rangeParts = String(ex.targetReps || '8-12').split('-').map(x => parseInt(x, 10));
@@ -833,9 +888,19 @@ function getOverloadNudge(ex, lastEntry) {
   const allHitTop = lastEntry.sets.length >= (ex.targetSets || 3) && lastEntry.sets.every(s => parseInt(s.reps, 10) >= topRep);
   if (allHitTop && maxW > 0) {
     const inc = unit === 'kg' ? 2.5 : 5;
-    return { text: `Last time: ${summary} • Nudge: You hit ${topRep}+ reps on every set — try ${maxW + inc} ${unit} today!`, ok: true };
+    return { text: `Last: ${summary} • Ready to progress! Try ${maxW + inc} ${unit} today.`, ok: true };
   }
-  return { text: `Last time: ${summary} • Nudge: Keep ${maxW > 0 ? maxW + ' ' + unit : 'the same weight'} and aim for +1 rep per set.`, ok: false };
+  return { text: `Last: ${summary} • Keep ${maxW > 0 ? maxW + ' ' + unit : 'the same weight'} and aim for +1 rep per set.`, ok: false };
+}
+
+function getSessionSetStats(routine, draft) {
+  let total = 0, done = 0;
+  routine.exercises.forEach(ex => {
+    const sets = draft.entries[ex.id] || [];
+    total += sets.length;
+    done += sets.filter(s => s.done).length;
+  });
+  return { total, done, pct: total > 0 ? Math.round((done / total) * 100) : 0 };
 }
 
 // ==================== REST TIMER ====================
@@ -862,14 +927,18 @@ function startRestTimer(customSec) {
   clearInterval(restInterval);
   restRemaining = customSec || D.settings.restSeconds || 90;
   updateRestDisplay();
+  const wrap = document.getElementById('restTimerWrap');
+  if (wrap) wrap.classList.add('running');
   restInterval = setInterval(() => {
     restRemaining--;
     if (restRemaining <= 0) {
       clearInterval(restInterval);
       restInterval = null;
       restRemaining = 0;
+      const w = document.getElementById('restTimerWrap');
+      if (w) w.classList.remove('running');
       playBeep();
-      showToast('Rest complete — time for your next set!');
+      showToast('Rest complete — hit your next set!');
     }
     updateRestDisplay();
   }, 1000);
@@ -878,6 +947,8 @@ function stopRestTimer() {
   clearInterval(restInterval);
   restInterval = null;
   restRemaining = D.settings.restSeconds || 90;
+  const wrap = document.getElementById('restTimerWrap');
+  if (wrap) wrap.classList.remove('running');
   updateRestDisplay();
 }
 function updateRestDisplay() {
@@ -895,9 +966,7 @@ function ensureDraftForRoutine(routine) {
       const last = getLastPerformance(ex.name);
       d.entries[ex.id] = Array.from({ length: setsCount }, (_, idx) => ({
         weight: last && last.sets[idx] ? String(last.sets[idx].weight) : '',
-        reps: '',
-        rpe: '8',
-        done: false
+        reps: '', rpe: '8', done: false
       }));
     }
   });
@@ -945,18 +1014,13 @@ function finishWorkout(routineId) {
   routine.exercises.forEach(ex => {
     const validSets = (draft.entries[ex.id] || [])
       .filter(s => s.weight !== '' && s.reps !== '' && parseInt(s.reps, 10) > 0)
-      .map(s => ({
-        weight: parseFloat(s.weight) || 0,
-        reps: parseInt(s.reps, 10) || 0,
-        rpe: s.rpe || ''
-      }));
+      .map(s => ({ weight: parseFloat(s.weight) || 0, reps: parseInt(s.reps, 10) || 0, rpe: s.rpe || '' }));
     if (validSets.length > 0) {
-      const bestE1RM = Math.max(...validSets.map(s => calcE1RM(s.weight, s.reps)));
       loggedEntries.push({
         exerciseName: ex.name,
         muscleGroup: ex.muscleGroup || '',
         sets: validSets,
-        e1rm: bestE1RM
+        e1rm: Math.max(...validSets.map(s => calcE1RM(s.weight, s.reps)))
       });
     }
   });
@@ -1023,7 +1087,7 @@ function applySwap(routineId, exId, newName) {
   showToast(`Swapped to ${newName}`);
 }
 
-// ==================== ROUTINE BUILDER ====================
+// ==================== ROUTINE BUILDER & RECOMMENDATIONS ====================
 function addNewRoutineDay() {
   const num = D.routines.length + 1;
   const name = prompt('Workout day name (e.g. Day 4: Upper / Cardio):', `Day ${num}: Custom`);
@@ -1045,6 +1109,46 @@ function deleteRoutineDay(id) {
   renderAll();
 }
 
+function onModalMuscleGroupChange() {
+  const group = document.getElementById('editExMuscleSelect').value;
+  const list = EXERCISE_LIBRARY[group] || [];
+  const wrap = document.getElementById('modalRecChips');
+  if (!wrap) return;
+  wrap.innerHTML = list.map((item, idx) =>
+    `<button type="button" class="rec-chip" onclick="applyRecommendedToModal('${escapeHtml(group)}', ${idx})">+ ${escapeHtml(item.name)}</button>`
+  ).join('');
+}
+
+function applyRecommendedToModal(group, idx) {
+  const item = (EXERCISE_LIBRARY[group] || [])[idx];
+  if (!item) return;
+  document.getElementById('editExName').value = item.name;
+  document.getElementById('editExMuscle').value = group;
+  document.getElementById('editExSets').value = item.sets || 3;
+  document.getElementById('editExReps').value = item.reps || '8-12';
+  document.getElementById('editExForm').value = item.formCue || '';
+  document.getElementById('editExSwaps').value = (item.swaps || []).join(', ');
+}
+
+function addRecommendedToRoutine(group, idx, routineId) {
+  const item = (EXERCISE_LIBRARY[group] || [])[idx];
+  const r = D.routines.find(x => x.id === routineId);
+  if (!item || !r) return;
+  r.exercises.push({
+    id: uid('ex'),
+    name: item.name,
+    muscleGroup: group,
+    targetSets: item.sets || 3,
+    targetReps: item.reps || '8-12',
+    formCue: item.formCue || '',
+    starterTip: item.starterTip || 'Start light and aim for RPE 7–8.',
+    swapOptions: Array.isArray(item.swaps) ? [...item.swaps] : []
+  });
+  saveLocalData();
+  renderMain();
+  showToast(`Added ${item.name} to ${r.name}`);
+}
+
 function openEditExerciseModal(routineId, exId = '') {
   document.getElementById('editExRoutineId').value = routineId;
   document.getElementById('editExId').value = exId;
@@ -1058,6 +1162,8 @@ function openEditExerciseModal(routineId, exId = '') {
     document.getElementById('editExReps').value = ex.targetReps || '8-12';
     document.getElementById('editExForm').value = ex.formCue || '';
     document.getElementById('editExSwaps').value = (ex.swapOptions || []).join(', ');
+    const matchedGroup = MUSCLE_GROUPS.find(g => String(ex.muscleGroup || '').toLowerCase().includes(g.toLowerCase())) || 'Chest';
+    document.getElementById('editExMuscleSelect').value = matchedGroup;
   } else {
     document.getElementById('editExModalTitle').textContent = 'Add Exercise';
     document.getElementById('editExName').value = '';
@@ -1066,7 +1172,9 @@ function openEditExerciseModal(routineId, exId = '') {
     document.getElementById('editExReps').value = '8-12';
     document.getElementById('editExForm').value = '';
     document.getElementById('editExSwaps').value = '';
+    document.getElementById('editExMuscleSelect').value = selectedRecGroup || 'Chest';
   }
+  onModalMuscleGroupChange();
   document.getElementById('editExModal').classList.add('open');
 }
 
@@ -1081,7 +1189,7 @@ function saveExerciseEdit() {
   const obj = {
     id: exId || uid('ex'),
     name,
-    muscleGroup: document.getElementById('editExMuscle').value.trim(),
+    muscleGroup: document.getElementById('editExMuscle').value.trim() || document.getElementById('editExMuscleSelect').value,
     targetSets: Math.max(1, parseInt(document.getElementById('editExSets').value, 10) || 3),
     targetReps: document.getElementById('editExReps').value.trim() || '8-12',
     formCue: document.getElementById('editExForm').value.trim(),
@@ -1175,7 +1283,7 @@ function renderAll() {
   const done = getWeeklyCompletedCount();
   const target = D.settings.weeklyTarget || 3;
   const pct = Math.min(100, Math.round((done / target) * 100));
-  document.getElementById('weeklyGoalLabel').innerHTML = `<strong>Weekly Goal:</strong> ${done} / ${target} workouts this week`;
+  document.getElementById('weeklyGoalLabel').innerHTML = `<span class="goal-label-strong">Weekly Goal:</span> ${done} / ${target} sessions (${pct}%)`;
   document.getElementById('weeklyGoalFill').style.width = `${pct}%`;
   renderMain();
 }
@@ -1194,6 +1302,7 @@ function renderTodayView() {
   if (!routine) return `<div class="empty-state">No routines found. Add one in the Routines tab.</div>`;
   const draft = ensureDraftForRoutine(routine);
   const unit = D.settings.unit;
+  const stats = getSessionSetStats(routine, draft);
 
   const dayPills = D.routines.map(r =>
     `<button class="day-pill ${r.id === routine.id ? 'active' : ''}" onclick="activeRoutineId='${r.id}'; renderMain();">${escapeHtml(r.name)}</button>`
@@ -1203,18 +1312,19 @@ function renderTodayView() {
     const last = getLastPerformance(ex.name);
     const nudge = getOverloadNudge(ex, last);
     const sets = draft.entries[ex.id] || [];
+    const mbClass = getMuscleBadgeClass(ex.muscleGroup);
 
     const rows = sets.map((s, idx) => `
       <tr class="set-row ${s.done ? 'done' : ''}">
-        <td style="font-size:0.82rem; font-weight:600; color:var(--text-muted); width:40px;">#${idx + 1}</td>
+        <td class="set-num">S${idx + 1}</td>
         <td><input type="number" step="0.5" class="set-input" placeholder="${unit}" value="${escapeHtml(s.weight)}" oninput="updateSetField('${routine.id}','${ex.id}',${idx},'weight',this.value)"></td>
         <td><input type="number" class="set-input" placeholder="reps" value="${escapeHtml(s.reps)}" oninput="updateSetField('${routine.id}','${ex.id}',${idx},'reps',this.value)"></td>
         <td>
-          <select class="set-input" style="max-width:74px;" onchange="updateSetField('${routine.id}','${ex.id}',${idx},'rpe',this.value)">
+          <select class="set-input" onchange="updateSetField('${routine.id}','${ex.id}',${idx},'rpe',this.value)">
             ${['6','7','7.5','8','8.5','9','9.5','10'].map(v => `<option value="${v}" ${String(s.rpe) === v ? 'selected' : ''}>${v}</option>`).join('')}
           </select>
         </td>
-        <td style="text-align:center; width:38px;">
+        <td style="text-align:center; width:44px;">
           <button type="button" class="set-done-btn ${s.done ? 'checked' : ''}" onclick="toggleSetDone('${routine.id}','${ex.id}',${idx})" title="Complete set & start rest timer">✓</button>
         </td>
         <td style="width:28px; text-align:right;">
@@ -1224,11 +1334,14 @@ function renderTodayView() {
     `).join('');
 
     return `
-      <div class="card">
+      <div class="card exercise-card">
         <div class="card-header">
           <div>
             <div class="ex-title">${escapeHtml(ex.name)}</div>
-            <div class="ex-sub"><span class="badge">${escapeHtml(ex.muscleGroup || 'General')}</span> &nbsp;Target: ${ex.targetSets} × ${escapeHtml(ex.targetReps)}</div>
+            <div class="ex-sub">
+              <span class="muscle-badge ${mbClass}">${escapeHtml(ex.muscleGroup || 'General')}</span>
+              <span>Target: <strong>${ex.targetSets} × ${escapeHtml(ex.targetReps)}</strong></span>
+            </div>
           </div>
           <div style="display:flex; gap:6px;">
             <button type="button" class="btn btn-sm" onclick="openSwapModal('${routine.id}','${ex.id}')">⇄ Swap</button>
@@ -1246,30 +1359,51 @@ function renderTodayView() {
   }).join('');
 
   return `
-    <div class="workout-toolbar">
-      <div class="day-pills">${dayPills}</div>
-      <div class="rest-timer">
-        <span>Rest</span>
+    <div class="day-pills">${dayPills}</div>
+    <div class="session-strip">
+      <div class="session-meta">
+        <div class="session-title">${escapeHtml(routine.name)} — ${escapeHtml(routine.focus)}</div>
+        <div class="session-sets-info">Session Progress: <strong>${stats.done} / ${stats.total} sets</strong> (${stats.pct}%)</div>
+        <div class="goal-bar-bg"><div class="goal-bar-fill" style="width:${stats.pct}%"></div></div>
+      </div>
+      <div class="rest-timer ${restInterval ? 'running' : ''}" id="restTimerWrap">
+        <span class="rest-label">Rest</span>
         <span class="rest-display" id="restDisplay">${formatTime(restRemaining)}</span>
-        <button type="button" class="btn btn-sm" onclick="startRestTimer()">Start</button>
+        <button type="button" class="btn btn-sm btn-primary" onclick="startRestTimer()">Start</button>
         <button type="button" class="btn btn-sm" onclick="stopRestTimer()">Reset</button>
       </div>
-    </div>
-    <div style="font-size:0.84rem; color:var(--text-muted); margin-bottom:10px;">
-      <strong>${escapeHtml(routine.name)}</strong> — ${escapeHtml(routine.focus)}
     </div>
     ${exCards}
     <div class="card">
       <div class="form-group">
-        <label for="sessionNotes">Workout Notes (optional — energy, equipment swaps, aches)</label>
-        <textarea id="sessionNotes" class="form-control" rows="2" placeholder="Felt strong today..." oninput="draftSession['${routine.id}'].notes=this.value; saveDraft();">${escapeHtml(draft.notes || '')}</textarea>
+        <label for="sessionNotes">Workout Notes (optional)</label>
+        <textarea id="sessionNotes" class="form-control" rows="2" placeholder="Energy, equipment swaps, aches..." oninput="draftSession['${routine.id}'].notes=this.value; saveDraft();">${escapeHtml(draft.notes || '')}</textarea>
       </div>
-      <button type="button" class="btn btn-primary" style="width:100%; padding:12px; font-size:0.95rem;" onclick="finishWorkout('${routine.id}')">Finish &amp; Save Workout</button>
+      <button type="button" class="btn btn-primary" style="width:100%; padding:13px; font-family:'Barlow Condensed',sans-serif; font-size:1.25rem; letter-spacing:0.05em; text-transform:uppercase;" onclick="finishWorkout('${routine.id}')">Finish &amp; Save Workout</button>
     </div>
   `;
 }
 
 function renderRoutinesView() {
+  const recPills = MUSCLE_GROUPS.map(g =>
+    `<button type="button" class="rec-pill ${selectedRecGroup === g ? 'active' : ''}" onclick="selectedRecGroup='${g}'; renderMain();">${escapeHtml(g)}</button>`
+  ).join('');
+
+  const recList = (EXERCISE_LIBRARY[selectedRecGroup] || []).map((item, idx) => {
+    const addButtons = D.routines.map(r =>
+      `<button type="button" class="btn btn-sm" onclick="addRecommendedToRoutine('${escapeHtml(selectedRecGroup)}', ${idx}, '${r.id}')">+ ${escapeHtml(r.name.split(':')[0])}</button>`
+    ).join('');
+    return `
+      <div class="rec-item">
+        <div>
+          <div style="font-weight:700; font-size:0.92rem;">${escapeHtml(item.name)}</div>
+          <div style="font-size:0.78rem; color:var(--text-muted);">${item.sets}×${escapeHtml(item.reps)} • ${escapeHtml(item.formCue)}</div>
+        </div>
+        <div style="display:flex; gap:5px; flex-wrap:wrap;">${addButtons}</div>
+      </div>
+    `;
+  }).join('');
+
   const cards = D.routines.map(r => `
     <div class="card">
       <div class="card-header">
@@ -1284,10 +1418,13 @@ function renderRoutinesView() {
       </div>
       ${r.exercises.length === 0 ? `<p style="font-size:0.84rem; color:var(--text-muted);">No exercises yet.</p>` :
         r.exercises.map(ex => `
-          <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-top:1px solid var(--border); gap:8px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-top:1px solid var(--border); gap:8px;">
             <div>
-              <div style="font-weight:600; font-size:0.9rem;">${escapeHtml(ex.name)}</div>
-              <div style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(ex.muscleGroup)} • ${ex.targetSets}×${escapeHtml(ex.targetReps)}</div>
+              <div style="font-weight:700; font-size:0.92rem;">${escapeHtml(ex.name)}</div>
+              <div style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">
+                <span class="muscle-badge ${getMuscleBadgeClass(ex.muscleGroup)}">${escapeHtml(ex.muscleGroup)}</span>
+                &nbsp;${ex.targetSets}×${escapeHtml(ex.targetReps)}
+              </div>
             </div>
             <div style="display:flex; gap:4px;">
               <button type="button" class="btn btn-sm" onclick="openEditExerciseModal('${r.id}','${ex.id}')">Edit</button>
@@ -1299,8 +1436,19 @@ function renderRoutinesView() {
   `).join('');
 
   return `
+    <div class="card" style="border-top-color:var(--primary);">
+      <div class="card-header" style="margin-bottom:8px;">
+        <div>
+          <div class="ex-title">Browse by Muscle Group</div>
+          <div class="ex-sub">Tap a muscle group to see recommended exercises and add them directly to any day.</div>
+        </div>
+      </div>
+      <div class="rec-filter-bar">${recPills}</div>
+      <div>${recList}</div>
+    </div>
+
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
-      <p style="font-size:0.86rem; color:var(--text-muted);">Customise your split, exercises, and weekly frequency (${D.settings.weeklyTarget}x/week in ⚙️ Settings).</p>
+      <p style="font-size:0.84rem; color:var(--text-muted);">Weekly target: <strong>${D.settings.weeklyTarget}x/week</strong> (change in ⚙️ Settings).</p>
       <button type="button" class="btn btn-primary" onclick="addNewRoutineDay()">+ New Workout Day</button>
     </div>
     ${cards}
@@ -1329,7 +1477,7 @@ function renderProgressView() {
         return { x, y, ...p };
       });
       const poly = coords.map(c => `${c.x},${c.y}`).join(' ');
-      const dots = coords.map(c => `<circle cx="${c.x}" cy="${c.y}" r="4.5" fill="var(--ok)"/><text x="${c.x}" y="${c.y - 10}" text-anchor="middle" fill="var(--text)" font-size="11">${c.val}</text><text x="${c.x}" y="${h - 10}" text-anchor="middle" fill="var(--text-muted)" font-size="10">${c.date}</text>`).join('');
+      const dots = coords.map(c => `<circle cx="${c.x}" cy="${c.y}" r="5" fill="var(--primary)"/><text x="${c.x}" y="${c.y - 10}" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">${c.val}</text><text x="${c.x}" y="${h - 10}" text-anchor="middle" fill="var(--text-muted)" font-size="10">${c.date}</text>`).join('');
       chartHtml = `<div class="chart-wrap"><svg viewBox="0 0 ${w} ${h}" width="100%" style="max-width:620px; display:block; margin:0 auto;">
         <line x1="${pad}" y1="${h-pad}" x2="${w-pad}" y2="${h-pad}" stroke="var(--border)" />
         ${points.length > 1 ? `<polyline fill="none" stroke="var(--primary)" stroke-width="2.5" points="${poly}"/>` : ''}
@@ -1342,9 +1490,9 @@ function renderProgressView() {
     ? `<div class="empty-state">No workout sessions logged yet.</div>`
     : [...D.history].reverse().map(h => `
         <div class="history-item">
-          <div style="display:flex; justify-content:space-between; font-weight:700; font-size:0.9rem;">
-            <span>${escapeHtml(h.routineName)}</span>
-            <span style="color:var(--text-muted); font-weight:500;">${h.date.slice(0, 10)}</span>
+          <div style="display:flex; justify-content:space-between; font-weight:700; font-size:0.92rem;">
+            <span class="display-font" style="font-size:1.1rem;">${escapeHtml(h.routineName)}</span>
+            <span style="color:var(--text-muted); font-weight:500; font-size:0.82rem;">${h.date.slice(0, 10)}</span>
           </div>
           ${h.notes ? `<div style="font-size:0.8rem; color:var(--accent); margin:2px 0;">${escapeHtml(h.notes)}</div>` : ''}
           <div style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">
@@ -1372,15 +1520,15 @@ function renderTipsView() {
   return `
     <div class="tip-card">
       <h3>1. How to Find Your Starting Weight</h3>
-      <p>Start with 2 light warm-up sets (e.g., 50% of what feels moderate). For your first working set, pick a weight where you finish your target reps feeling like you have <strong>2–3 clean reps left in the tank (RPE 7–8)</strong>. Log it — next time you'll know the exact number to beat.</p>
+      <p>Start with 2 light warm-up sets (about 50% of what feels moderate). For your first working set, pick a weight where you finish your target reps feeling like you have <strong>2–3 clean reps left in the tank (RPE 7–8)</strong>. Log it so you know the exact number to beat next session.</p>
     </div>
     <div class="tip-card">
       <h3>2. Simple Progressive Overload (Double Progression)</h3>
-      <p>If your target is <strong>3×8–12</strong>, keep the same weight until you hit 12 clean reps on all 3 sets. Once you do, bump the weight by the smallest step (+2.5 kg or +5 lbs) and drop back toward 8 reps.</p>
+      <p>If your target is <strong>3×8–12</strong>, keep the same weight until you hit 12 clean reps on all 3 sets. Once you do, bump the weight by the smallest step (+2.5 kg or +5 lbs) and work back up from 8 reps.</p>
     </div>
     <div class="tip-card">
       <h3>3. Beating Gym Boredom Without Losing Progress</h3>
-      <p>Keep your big compound movements consistent for 6–8 weeks so you can measure strength gains, and use the <strong>⇄ Swap</strong> button on secondary exercises whenever you want a change or a machine is busy at iGym Carshalton.</p>
+      <p>Keep your big compound movements consistent for 6–8 weeks so you can track strength gains, and use the <strong>⇄ Swap</strong> button (or the <strong>Browse by Muscle Group</strong> recommendations in Routines) whenever you want a fresh variation or a machine is busy at iGym Carshalton.</p>
     </div>
     <div class="tip-card">
       <h3>4. What Does RPE Mean?</h3>
